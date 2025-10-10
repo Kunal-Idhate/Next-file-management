@@ -30,9 +30,16 @@ public class LoginController {
     
     private final UserService userService;
     
+    @GetMapping("/login")
+    public  String getlogin(){
+            System.out.println("^^^^^^   Inside get login");
+        return "Hello";
+     }
+    
     @PostMapping("/login")
     public ResponseEntity<?> signIn(@RequestBody SignInDto signInDto )
     {
+        System.out.println("signIn:  ");
         return ResponseEntity.status(HttpStatus.OK).body(userService.getUser(signInDto.getEmail(), signInDto.getPassword()));
     }
     @PostMapping("/signup")

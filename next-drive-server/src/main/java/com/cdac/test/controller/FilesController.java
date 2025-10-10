@@ -64,11 +64,12 @@ public class FilesController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(new ApiResponse("File type not allowed: " + mimeType));
         }
-
-        if (file.getSize() < 0 || file.getSize() > 10_000_000) {
+        System.out.println("In uploads --1");
+        if ( file.getSize() > 10_000_000) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(new ApiResponse("File size must be less than 10MB"));
         }
+        System.out.println("In uploads --2");
 
         String savedFileName = fileStorageService.saveFile(file, user);
 
@@ -109,7 +110,6 @@ public class FilesController {
                     map.put("fileUrl", file.getFileUrl());
                     map.put("fileType", file.getFileType());
                     map.put("fileSize", file.getFileSize());
-                    System.out.println("map:  " + map);
                     return map;
                 })
                 .collect(Collectors.toList());
