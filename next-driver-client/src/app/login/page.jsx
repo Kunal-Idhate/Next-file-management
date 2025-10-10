@@ -9,7 +9,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const router = useRouter();
   const { login } = useAuth();
-
+  
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
