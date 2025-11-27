@@ -1,0 +1,52 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sampleDB
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init-scripts:/docker-entrypoint-initdb.d
+    restart: always
+    networks:
+      - drive_app_network
+      
+  backend:
+    build: ./next-drive-server
+    container_name: next_drive_backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sampleDB?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    volumes:
+      - "E:/uploads:/app/uploads"
+    depends_on:
+      - mysql
+    restart: on-failure
+    networks:
+      - drive_app_network
+
+  frontend:
+    build: ./next-driver-client
+    container_name: next_drive_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_SERVER_HOSTURL: http://backend:8080
+    depends_on:
+      - backend
+    restart: on-failure
+    networks:
+      - drive_app_network
+
+volumes:
+  mysql_data:
+
+networks:
+  drive_app_network:
+    driver: bridge

@@ -8,6 +8,7 @@ import com.cdac.test.DAO.UserDao;
 import com.cdac.test.Entities.UserEntity;
 import com.cdac.test.ExceptionHandler.ForbiddenUser;
 import com.cdac.test.ExceptionHandler.ResourceNotFoundException;
+import java.io.File;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -43,7 +44,7 @@ public class FileStorageService {
                 = StringUtils.cleanPath(Objects.requireNonNull(file.getOriginalFilename()));
         String newFilename = UUID.randomUUID().toString().substring(0, 20) + "_" + originalFilename;
 
-        Path uploadPath = Paths.get(uploadDir + "uploads\\" + user.getId());
+        Path uploadPath = Paths.get(uploadDir , "uploads", String.valueOf(user.getId()));
         if (!Files.exists(uploadPath)) {
             Files.createDirectories(uploadPath);
         }
